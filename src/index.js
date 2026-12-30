@@ -62,8 +62,14 @@ h1,h2,h3,p{margin:0}
 /* An almost invisible floating navigation layer, without a card border or shadow. */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:88px;padding:14px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;flex:none}
-.brand img{width:63px;height:auto;mix-blend-mode:multiply}
+/* Keep the original artwork untouched: only the bison layer moves; the wordmark is fixed. */
+.brand{display:block;position:relative;flex:none;width:63px;aspect-ratio:570/478;--brand-image:url('/assets/logo-green.png');mix-blend-mode:multiply}
+.brand-art{position:absolute;inset:0;background-image:var(--brand-image);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+.brand-wordmark{clip-path:inset(55% 0 0 0)}
+.brand-bull{clip-path:inset(0 0 45% 0);animation:bull-arrive 1.35s cubic-bezier(.16,1,.3,1) both;transform:translateX(0)}
+@keyframes bull-arrive{0%{transform:translateX(-25px);opacity:0}18%{opacity:1}100%{transform:translateX(0);opacity:1}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.brand:hover .brand-bull{animation:bull-nudge .8s cubic-bezier(.22,1,.36,1) both}}
+@keyframes bull-nudge{0%{transform:translateX(-8px)}100%{transform:translateX(0)}}
 .site-header nav{display:flex;align-items:center;gap:36px;font-size:13px}
 .site-header nav a,.language{padding:10px 0;color:var(--subtle);transition:color .2s}
 .site-header nav a:hover,.language:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -119,7 +125,7 @@ html[lang=fa] .paragraphs{line-height:2.25}
 @media(max-width:740px){
  .container,.about-wrap{width:calc(100% - 44px)}
  .site-header{min-height:72px;gap:13px;padding:12px 0}
- .brand img{width:55px}
+ .brand{width:55px}
  .site-header nav{gap:20px;font-size:12px}
  .language{font-size:12px}
  .hero{gap:52px;padding-block:84px 86px}
@@ -137,13 +143,13 @@ html[lang=fa] .paragraphs{line-height:2.25}
  .container,.about-wrap{width:calc(100% - 36px)}
  .site-header{gap:10px}
  .site-header nav{gap:16px}
- .brand img{width:51px}
+ .brand{width:51px}
  .hero{padding-block:72px 78px}
  .launch{padding:26px 19px 24px}
  .form-row{flex-direction:column}
  .submit{width:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.brand-bull{animation:none!important;transform:none!important;opacity:1}}
 
 `;
 
@@ -151,7 +157,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function landing(locale) {
  const t=COPY[locale]; const alternate=locale==="fa"?"en":"fa";
  return `<!DOCTYPE html><html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${esc(t.intro)}"><meta name="theme-color" content="#ffffff"><title>${esc(t.title)}</title><link rel="icon" href="/assets/logo-green.png"><style>${STYLE}</style></head>
-<body><header><div class="site-header container"><a class="brand" href="/?lang=${locale}" aria-label="Bison Financial Solutions"><img src="/assets/logo-green.png" alt="Bison Financial Solutions" width="93" height="78"></a>
+<body><header><div class="site-header container"><a class="brand" href="/?lang=${locale}" aria-label="Bison Financial Solutions"><span class="brand-art brand-wordmark" aria-hidden="true"></span><span class="brand-art brand-bull" aria-hidden="true"></span></a>
 <nav aria-label="${locale==="fa"?"ناوبری اصلی":"Main navigation"}"><a href="#about">${t.navAbout}</a><a href="#launch">${t.navLaunch}</a></nav>
 <a class="language" href="/?lang=${alternate}" lang="${alternate}" hreflang="${alternate}">${locale==="fa"?"EN":"فارسی"}</a></div></header>
 <main><section class="hero container"><div class="hero-content"><p class="status">${t.status}</p><h1>${t.titleA} <span>${t.titleB}</span></h1><p class="intro">${t.intro}</p></div>
