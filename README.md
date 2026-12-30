@@ -22,4 +22,11 @@ Never commit credentials, administrator secrets, or collected phone numbers. Con
 
 ## Fonts
 
-Space Grotesk is included. Noto Sans Arabic is the Persian fallback; replace it with a licensed Peyda webfont if provided.
+Space Grotesk is included. The Iranian typeface is configured for Peyda Regular and Peyda Black; Noto Sans Arabic remains the open-source fallback.
+
+**The licensed Peyda font binaries are not stored in this public repository.** If the appropriate license permits deployment, put the two supplied font files in these paths locally before deploying:
+
+- `public/assets/peyda-regular.ttf`
+- `public/assets/peyda-black.ttf`
+
+They are listed in .gitignore to avoid accidental public redistribution. The separate private source package includes the supplied fonts for the owner. Check the Fontiran license before web deployment.

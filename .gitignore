@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+dist/
+
+# Licensed Peyda fonts must not be committed to the public repository.
+public/assets/peyda-regular.ttf
+public/assets/peyda-black.ttf
