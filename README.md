@@ -6,6 +6,7 @@ Bilingual Persian/English pre-launch landing page based on the provided Bison br
 - Server-side number validation and normalization, uniqueness enforced by D1.
 - Password-protected CSV export at /admin (configure the runtime secret ADMIN_KEY).
 - Offline design preview: open `preview/index.html` in a browser. This preview deliberately does not collect numbers.
+- GitHub Pages publishes the self-contained root `index.html`. Run `node scripts/build-preview.mjs` after changing the Worker markup to regenerate both previews.
 
 ## Development and deployment
 
