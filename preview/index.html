@@ -66,6 +66,23 @@ html[lang=fa] .phone input{font-family:Peyda,Space,sans-serif}
 .message{font-size:13px;font-weight:700;margin-top:12px;color:var(--green)}
 .message:empty{display:none}
 .message:not(:empty){border-inline-start:1px solid var(--green);padding-inline-start:10px}
+/* One compact verification step: single accessible field, six hairline slots. */
+[hidden]{display:none!important}
+.otp-step{margin-top:27px;text-align:center;animation:otp-reveal .28s ease-out both}
+@keyframes otp-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.otp-mobile{font:400 13px Space,Peyda,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--subtle);margin-bottom:20px}
+.otp-field{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-width:324px;margin:0 auto 22px;direction:ltr}
+.otp-cell{height:52px;display:grid;place-items:center;min-width:0;border:1px solid rgba(21,71,52,.16);border-radius:11px;background:rgba(255,255,255,.9);font:400 24px/1 Space,Peyda,sans-serif;color:var(--green);transition:border-color .2s,background .2s}
+.otp-field:focus-within .otp-cell.active{border-color:var(--green);background:#fff}
+.otp-field:focus-within .otp-cell.active:empty::after{content:'';width:1px;height:20px;background:var(--green)}
+.otp-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;direction:ltr;letter-spacing:0;font-size:16px}
+.otp-submit{display:block;width:min(100%,324px);margin:0 auto;min-height:48px}
+.otp-submit:disabled{opacity:.42;cursor:not-allowed}
+.otp-edit{display:inline-block;margin-top:18px;border:0;background:none;color:var(--subtle);font-size:12px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.otp-note{max-width:350px;margin:14px auto 0;color:var(--subtle);font-size:11px;line-height:1.75}
+.otp-step .message{margin:12px 0 0;text-align:center;border:0;padding:0}
+@media(max-width:440px){.otp-field{gap:5px}.otp-cell{height:46px;border-radius:9px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){.otp-step{animation:none}}
 .hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important;overflow:hidden!important}
 
 /* Editorial about section: just text and a fine rule, with generous margins. */
@@ -116,24 +133,61 @@ html[lang=fa] .paragraphs{line-height:2.25}
 <nav aria-label="ناوبری اصلی"><a href="#about">درباره ما</a><a href="#launch">اطلاع‌رسانی عرضه</a></nav>
 <a class="language" href="#lang-en" lang="en" hreflang="en">EN</a></div></header>
 <main><section class="hero container"><div class="hero-content"><div class="bull-track" aria-hidden="true"><span class="hero-bull"></span></div><p class="status">به‌زودی · محصول جدید بایسون</p><h1>اقتدار مالی <span>مهندسی‌شده</span></h1><p class="intro">از شناخت عمیق بازار تا تصمیم‌گیری آگاهانه و خلق ثروت پایدار.</p></div>
-<div class="launch" id="launch"><h2>از عرضه محصول جدید باخبر شوید</h2><p class="lead-desc">شماره موبایل خود را وارد کنید تا خبر رونمایی را دریافت کنید.</p>
-<form id="waitlist" novalidate><label class="form-label" for="mobile">شماره موبایل</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">به من اطلاع دهید</button></div><label class="consent"><input type="checkbox" id="consent" required><span>موافقم که بایسون برای اطلاع‌رسانی عرضه محصول جدید با من تماس بگیرد.</span></label><p class="privacy" id="privacy">نسخه پیش‌نمایش؛ شماره‌ها ذخیره نمی‌شوند.</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></form></div></section>
+<div class="launch" id="launch"><h2 id="launch-title">از عرضه محصول جدید باخبر شوید</h2><p class="lead-desc" id="launch-desc">شماره موبایل خود را وارد کنید تا خبر رونمایی را دریافت کنید.</p>
+<form id="waitlist" novalidate><div id="mobile-step"><label class="form-label" for="mobile">شماره موبایل</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">به من اطلاع دهید</button></div><label class="consent"><input type="checkbox" id="consent" required><span>موافقم که بایسون برای اطلاع‌رسانی عرضه محصول جدید با من تماس بگیرد.</span></label><p class="privacy" id="privacy">پیش‌نمایش؛ شماره‌ها ذخیره نمی‌شوند و پیامکی ارسال نمی‌شود.</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></div><div class="otp-step" id="otp-step" hidden><p class="otp-mobile" id="otp-mobile"></p><div class="otp-field"><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><input class="otp-input" id="otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="کد تأیید ۶ رقمی" aria-describedby="otp-note otp-result" disabled></div><button class="submit otp-submit" id="otp-submit" type="submit" disabled>تأیید کد</button><button class="otp-edit" id="otp-edit" type="button">تغییر شماره موبایل</button><p class="otp-note" id="otp-note">پیش‌نمایش: کد آزمایشی ۱۲۳۴۵۶ را وارد کنید؛ پیامکی ارسال نمی‌شود.</p><p class="message" id="otp-result" role="status" aria-live="polite"></p></div></form></div></section>
 <div class="container about-wrap"><section class="about" id="about"><h2 class="section-title">درباره ما</h2><div class="paragraphs"><p>بایسون (Bison Financial Solutions) مجموعه‌ای فعال در حوزه آموزش بازارهای مالی، آموزش معامله‌گری و سرمایه‌گذاری و مشاوره سرمایه‌گذاری است که به شما کمک می‌کند دانش مالی خود را ارتقا دهید، فرصت‌ها و ریسک‌های بازار را بهتر بشناسید و با تصمیم‌گیری آگاهانه، سرمایه خود را به‌صورت اصولی مدیریت کنید.</p><p>ما در بایسون، از طریق آموزش‌های تخصصی، تحلیل عمیق بازارهای مالی و ارائه راهکارهای راهبردی، شما را به دانش و مهارت‌های لازم برای معامله‌گری و سرمایه‌گذاری مجهز می‌کنیم. همچنین با ارائه مشاوره و همراهی مستمر، در مسیر تدوین استراتژی‌های معاملاتی و سرمایه‌گذاری، مدیریت ریسک، بهینه‌سازی سبد دارایی و صیانت از سرمایه در کنار شما هستیم تا بتوانید درآمد حاصل از معامله‌گری را به بستری برای سرمایه‌گذاری هدفمند و خلق ثروت پایدار تبدیل کنید.</p></div></section></div></main>
 <footer class="footer"><div class="container footer-inner"><div><p>حقوق این وب‌سایت متعلق به بایسون است.</p><p>فعالیت در بازارهای مالی با ریسک همراه است و نتایج سرمایه‌گذاری تضمین‌شده نیست.</p></div><span class="domain">bison.trade</span></div></footer>
 </template><template id="template-en"><header><div class="site-header container"><a class="brand" href="#lang-en" aria-label="Bison Financial Solutions"><img src="../public/assets/logo-green.png" alt="Bison Financial Solutions" width="93" height="78"></a>
 <nav aria-label="Main navigation"><a href="#about">About</a><a href="#launch">Launch updates</a></nav>
 <a class="language" href="#lang-fa" lang="fa" hreflang="fa">فارسی</a></div></header>
 <main><section class="hero container"><div class="hero-content"><div class="bull-track" aria-hidden="true"><span class="hero-bull"></span></div><p class="status">COMING SOON · A NEW BISON PRODUCT</p><h1>Engineered financial <span>authority.</span></h1><p class="intro">From deep market understanding to informed decisions and sustainable wealth.</p></div>
-<div class="launch" id="launch"><h2>Be first to hear about our new product</h2><p class="lead-desc">Leave your mobile number to receive our launch announcement.</p>
-<form id="waitlist" novalidate><label class="form-label" for="mobile">Mobile number</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+98 912 345 6789" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">Notify me</button></div><label class="consent"><input type="checkbox" id="consent" required><span>I agree to be contacted by Bison about the new product launch.</span></label><p class="privacy" id="privacy">Preview only; numbers are not stored.</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></form></div></section>
+<div class="launch" id="launch"><h2 id="launch-title">Be first to hear about our new product</h2><p class="lead-desc" id="launch-desc">Leave your mobile number to receive our launch announcement.</p>
+<form id="waitlist" novalidate><div id="mobile-step"><label class="form-label" for="mobile">Mobile number</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+98 912 345 6789" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">Notify me</button></div><label class="consent"><input type="checkbox" id="consent" required><span>I agree to be contacted by Bison about the new product launch.</span></label><p class="privacy" id="privacy">Preview only; no SMS is sent and no numbers are stored.</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></div><div class="otp-step" id="otp-step" hidden><p class="otp-mobile" id="otp-mobile"></p><div class="otp-field"><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><input class="otp-input" id="otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Six-digit verification code" aria-describedby="otp-note otp-result" disabled></div><button class="submit otp-submit" id="otp-submit" type="submit" disabled>Verify code</button><button class="otp-edit" id="otp-edit" type="button">Change mobile number</button><p class="otp-note" id="otp-note">Preview: use test code 123456. No SMS is sent.</p><p class="message" id="otp-result" role="status" aria-live="polite"></p></div></form></div></section>
 <div class="container about-wrap"><section class="about" id="about"><h2 class="section-title">About</h2><div class="paragraphs"><p>Bison Financial Solutions is a comprehensive financial education and investment advisory firm that helps individuals navigate financial markets, make informed decisions, and build sustainable wealth.</p><p>Through specialized financial and trading education, in-depth market analysis, and strategic advisory, we equip traders and investors with the knowledge and skills to identify market opportunities, manage risks, and develop strategies aligned with their financial goals.</p><p>Our services cover trading education, risk management, portfolio optimization, and asset protection. By combining financial expertise with ongoing strategic guidance, we help individuals preserve and grow their capital and bridge the gap between active trading income and long-term wealth creation.</p></div></section></div></main>
 <footer class="footer"><div class="container footer-inner"><div><p>All rights reserved by Bison Financial Solutions.</p><p>Financial markets involve risk. Investment outcomes are not guaranteed.</p></div><span class="domain">bison.trade</span></div></footer>
 </template><script>
-let lang='fa';const labels={fa:{invalid:'لطفاً یک شماره موبایل معتبر وارد کنید.',consent:'برای اطلاع‌رسانی رضایت خود را تأیید کنید.',ok:'این نسخه پیش‌نمایش است؛ شماره شما ثبت و ارسال نشده است.'},en:{invalid:'Please enter a valid mobile number.',consent:'Please agree to receive launch updates.',ok:'This is a preview; your number has not been submitted or saved.'}};
-function normalize(v){return v.replace(/[۰-۹]/g,s=>"۰۱۲۳۴۵۶۷۸۹".indexOf(s)).replace(/[٠-٩]/g,s=>"٠١٢٣٤٥٦٧٨٩".indexOf(s)).replace(/[\s()\-]/g,'').trim()}
+let lang='fa';
+const labels={
+ fa:{continue:'ادامه',invalid:'لطفاً یک شماره موبایل معتبر وارد کنید.',consent:'برای اطلاع‌رسانی رضایت خود را تأیید کنید.',title:'کد تأیید',desc:'کد ۶ رقمی را وارد کنید.',wrong:'کد آزمایشی صحیح نیست. از ۱۲۳۴۵۶ استفاده کنید.',ok:'پیش‌نمایش تکمیل شد؛ شماره‌ای ذخیره نشده است.'},
+ en:{continue:'Continue',invalid:'Please enter a valid mobile number.',consent:'Please agree to receive launch updates.',title:'Verification code',desc:'Enter the six-digit code.',wrong:'Incorrect test code. Use 123456.',ok:'Preview completed; your number has not been saved.'}
+};
+function latinDigits(v){return v.replace(/[۰-۹]/g,s=>"۰۱۲۳۴۵۶۷۸۹".indexOf(s)).replace(/[٠-٩]/g,s=>"٠١٢٣٤٥٦٧٨٩".indexOf(s))}
+function normalize(v){return latinDigits(v).replace(/[\s()\-]/g,'').trim()}
 function setup(){
  document.querySelectorAll('a[href^="#lang-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const next=a.getAttribute('href').slice(6);if(next!==lang){lang=next;render();}}));
- document.getElementById('waitlist').addEventListener('submit',e=>{e.preventDefault();const result=document.getElementById('result'),number=document.getElementById('mobile'),consent=document.getElementById('consent'),n=normalize(number.value);let message;if(!(/^(?:09\d{9}|(?:\+98|0098|98)9\d{9}|\+[1-9]\d{7,14})$/.test(n))||(n.startsWith('+98')&&!/^\+989\d{9}$/.test(n))){message=labels[lang].invalid;number.focus()}else if(!consent.checked){message=labels[lang].consent;consent.focus()}else{message=labels[lang].ok;e.target.reset()}result.textContent=message;});
+ const $=id=>document.getElementById(id);
+ const form=$('waitlist'),number=$('mobile'),consent=$('consent'),result=$('result'),numberStep=$('mobile-step'),otpStep=$('otp-step'),code=$('otp-code'),verify=$('otp-submit'),otpResult=$('otp-result'),title=$('launch-title'),desc=$('launch-desc'),cells=[...otpStep.querySelectorAll('.otp-cell')];
+ const originalTitle=title.textContent,originalDesc=desc.textContent;
+ $('submit').textContent=labels[lang].continue;
+ let stage='mobile';
+ function syncCode(){
+  code.value=latinDigits(code.value).replace(/[^0-9]/g,'').slice(0,6);
+  cells.forEach((cell,i)=>{cell.textContent=code.value[i]||'';cell.classList.toggle('active',i===Math.min(code.value.length,5))});
+  verify.disabled=code.value.length!==6;
+ }
+ function enterOtp(n){
+  stage='otp';result.textContent='';numberStep.hidden=true;otpStep.hidden=false;title.textContent=labels[lang].title;desc.textContent=labels[lang].desc;$('otp-mobile').textContent=n;code.disabled=false;code.value='';otpResult.textContent='';syncCode();code.focus();
+ }
+ function editNumber(){
+  stage='mobile';code.value='';code.disabled=true;syncCode();otpResult.textContent='';otpStep.hidden=true;numberStep.hidden=false;title.textContent=originalTitle;desc.textContent=originalDesc;number.focus();
+ }
+ code.addEventListener('input',()=>{otpResult.textContent='';syncCode()});
+ code.addEventListener('paste',e=>{e.preventDefault();code.value=latinDigits(e.clipboardData.getData('text')).replace(/[^0-9]/g,'').slice(0,6);otpResult.textContent='';syncCode()});
+ $('otp-edit').addEventListener('click',editNumber);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(stage==='otp'){
+   if(code.value.length!==6)return;
+   if(code.value!=='123456'){otpResult.textContent=labels[lang].wrong;code.focus();return}
+   // Static demonstration only, never performs real identity verification or stores a number.
+   code.value='';syncCode();code.disabled=true;number.value='';consent.checked=false;$('otp-mobile').textContent='';otpResult.textContent=labels[lang].ok;
+   return;
+  }
+  const n=normalize(number.value);
+  if(!(/^(?:09\d{9}|(?:\+98|0098|98)9\d{9}|\+[1-9]\d{7,14})$/.test(n))||(n.startsWith('+98')&&!/^\+989\d{9}$/.test(n))){result.textContent=labels[lang].invalid;number.focus();return}
+  if(!consent.checked){result.textContent=labels[lang].consent;consent.focus();return}
+  enterOtp(n);
+ });
 }
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.title=lang==='fa'?'بایسون | راهکارهای مالی':'Bison Financial Solutions';document.getElementById('preview').innerHTML=document.getElementById('template-'+lang).innerHTML;window.scrollTo(0,0);setup()}render();
 </script></body></html>

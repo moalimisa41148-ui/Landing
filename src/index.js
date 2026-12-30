@@ -106,6 +106,23 @@ html[lang=fa] .phone input{font-family:Peyda,Space,sans-serif}
 .message{font-size:13px;font-weight:700;margin-top:12px;color:var(--green)}
 .message:empty{display:none}
 .message:not(:empty){border-inline-start:1px solid var(--green);padding-inline-start:10px}
+/* One compact verification step: single accessible field, six hairline slots. */
+[hidden]{display:none!important}
+.otp-step{margin-top:27px;text-align:center;animation:otp-reveal .28s ease-out both}
+@keyframes otp-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.otp-mobile{font:400 13px Space,Peyda,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--subtle);margin-bottom:20px}
+.otp-field{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-width:324px;margin:0 auto 22px;direction:ltr}
+.otp-cell{height:52px;display:grid;place-items:center;min-width:0;border:1px solid rgba(21,71,52,.16);border-radius:11px;background:rgba(255,255,255,.9);font:400 24px/1 Space,Peyda,sans-serif;color:var(--green);transition:border-color .2s,background .2s}
+.otp-field:focus-within .otp-cell.active{border-color:var(--green);background:#fff}
+.otp-field:focus-within .otp-cell.active:empty::after{content:'';width:1px;height:20px;background:var(--green)}
+.otp-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;direction:ltr;letter-spacing:0;font-size:16px}
+.otp-submit{display:block;width:min(100%,324px);margin:0 auto;min-height:48px}
+.otp-submit:disabled{opacity:.42;cursor:not-allowed}
+.otp-edit{display:inline-block;margin-top:18px;border:0;background:none;color:var(--subtle);font-size:12px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.otp-note{max-width:350px;margin:14px auto 0;color:var(--subtle);font-size:11px;line-height:1.75}
+.otp-step .message{margin:12px 0 0;text-align:center;border:0;padding:0}
+@media(max-width:440px){.otp-field{gap:5px}.otp-cell{height:46px;border-radius:9px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){.otp-step{animation:none}}
 .hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important;overflow:hidden!important}
 
 /* Editorial about section: just text and a fine rule, with generous margins. */
@@ -162,8 +179,8 @@ function landing(locale) {
 <nav aria-label="${locale==="fa"?"ناوبری اصلی":"Main navigation"}"><a href="#about">${t.navAbout}</a><a href="#launch">${t.navLaunch}</a></nav>
 <a class="language" href="/?lang=${alternate}" lang="${alternate}" hreflang="${alternate}">${locale==="fa"?"EN":"فارسی"}</a></div></header>
 <main><section class="hero container"><div class="hero-content"><div class="bull-track" aria-hidden="true"><span class="hero-bull"></span></div><p class="status">${t.status}</p><h1>${t.titleA} <span>${t.titleB}</span></h1><p class="intro">${t.intro}</p></div>
-<div class="launch" id="launch"><h2>${t.leadTitle}</h2><p class="lead-desc">${t.leadDesc}</p>
-<form id="waitlist" novalidate><label class="form-label" for="mobile">${t.phoneLabel}</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="${t.phonePlaceholder}" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">${t.submit}</button></div><label class="consent"><input type="checkbox" id="consent" required><span>${t.consent}</span></label><p class="privacy" id="privacy">${t.privacy}</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></form></div></section>
+<div class="launch" id="launch"><h2 id="launch-title">${t.leadTitle}</h2><p class="lead-desc" id="launch-desc">${t.leadDesc}</p>
+<form id="waitlist" novalidate><div id="mobile-step"><label class="form-label" for="mobile">${t.phoneLabel}</label><div class="form-row"><div class="phone"><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="${t.phonePlaceholder}" required maxlength="30" aria-describedby="privacy result"></div><button class="submit" id="submit" type="submit">${t.submit}</button></div><label class="consent"><input type="checkbox" id="consent" required><span>${t.consent}</span></label><p class="privacy" id="privacy">${t.privacy}</p><div class="hp" aria-hidden="true"><label>Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div><p class="message" id="result" role="status" aria-live="polite"></p></div><div class="otp-step" id="otp-step" hidden><p class="otp-mobile" id="otp-mobile"></p><div class="otp-field"><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><span class="otp-cell" aria-hidden="true"></span><input class="otp-input" id="otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${locale==="fa"?"کد تأیید ۶ رقمی":"Six-digit verification code"}" aria-describedby="otp-note otp-result" disabled></div><button class="submit otp-submit" id="otp-submit" type="submit" disabled>${locale==="fa"?"تأیید کد":"Verify code"}</button><button class="otp-edit" id="otp-edit" type="button">${locale==="fa"?"تغییر شماره موبایل":"Change mobile number"}</button><p class="otp-note" id="otp-note">${locale==="fa"?"پیش‌نمایش: کد آزمایشی ۱۲۳۴۵۶ را وارد کنید؛ پیامکی ارسال نمی‌شود.":"Preview: use test code 123456. No SMS is sent."}</p><p class="message" id="otp-result" role="status" aria-live="polite"></p></div></form></div></section>
 <div class="container about-wrap"><section class="about" id="about"><h2 class="section-title">${t.navAbout}</h2><div class="paragraphs"><p>${t.about1}</p><p>${t.about2}</p>${t.about3?"<p>"+t.about3+"</p>":""}</div></section></div></main>
 <footer class="footer"><div class="container footer-inner"><div><p>${t.footer}</p><p>${t.risk}</p></div><span class="domain">bison.trade</span></div></footer>
 <script>

@@ -6,6 +6,7 @@ Bilingual Persian/English pre-launch landing page based on the provided Bison br
 - Server-side number validation and normalization, uniqueness enforced by D1.
 - Password-protected CSV export at /admin (configure the runtime secret ADMIN_KEY).
 - Offline design preview: open `preview/index.html` in a browser. This preview deliberately does not collect numbers.
+- The static preview includes a six-digit OTP design and an explicitly labelled demo code (123456). It does not send SMS, verify real numbers, or store personal information. The Worker registration endpoint remains the existing non-OTP implementation; a real SMS verification provider and server-side verification must be integrated before deploying a verified registration flow.
 - GitHub Pages publishes the self-contained root `index.html`. Run `node scripts/build-preview.mjs` after changing the Worker markup to regenerate both previews.
 
 ## Development and deployment
