@@ -5,7 +5,7 @@ import worker from '../src/index.js';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const origin='https://bison-preview.test';
-const files=['space-regular.woff','space-bold.woff','persian-regular.woff','persian-bold.woff','logo-green.png'];
+const files=['space-regular.woff','space-bold.woff','peyda-regular.woff','peyda-black.woff','logo-green.png'];
 const data={};
 for(const name of files){
  const bytes=await fs.readFile(path.join(root,'public','assets',name));
@@ -37,11 +37,11 @@ function setup(){
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.title=lang==='fa'?'بایسون | راهکارهای مالی':'Bison Financial Solutions';document.getElementById('preview').innerHTML=document.getElementById('template-'+lang).innerHTML;window.scrollTo(0,0);setup()}render();
 </script>`;
 let html='<!doctype html><html lang="fa" dir="rtl"><head>'+head+'</head><body><div id="preview"></div><template id="template-fa">'+fa+'</template><template id="template-en">'+en+'</template>'+script+'</body></html>';
-// GitHub Pages serves only the open-source fonts. Inline the open fonts and logo
-// so the public preview cannot lose typography because of an asset path or cache.
-let publicHtml=html.replace(/url\('\/assets\/peyda-(?:regular|black)\.ttf'\) format\('truetype'\),/g,'');
+// The owner has authorized public distribution of the supplied Peyda webfonts.
+// Embed these exact font bytes in the Pages document to eliminate asset path/cache failures.
+let publicHtml=html;
 for(const [name,uri] of Object.entries(data))publicHtml=publicHtml.replaceAll('/assets/'+name,uri);
-if(/peyda-(?:regular|black)\.ttf/i.test(publicHtml))throw Error('Private font location found in public preview');
+if(!publicHtml.includes("font-family:Peyda")||publicHtml.includes("/assets/peyda-"))throw Error("Peyda font embedding failed");
 await fs.writeFile(path.join(root,'index.html'),publicHtml);
-// Local project preview references licensed font paths if supplied by its owner.
+// Local project preview references the public webfont assets.
 await fs.writeFile(path.join(root,'preview','index.html'),html.replaceAll('/assets/','../public/assets/'));

@@ -6,6 +6,6 @@ node_modules/
 !.env.example
 dist/
 
-# Licensed Peyda fonts must not be committed to the public repository.
+# Original TTF files are unnecessary; the approved WOFF webfonts are included.
 public/assets/peyda-regular.ttf
 public/assets/peyda-black.ttf
